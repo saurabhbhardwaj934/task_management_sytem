@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow - Modern Task Manager</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <i class="fas fa-tasks"></i>
+                <h1>TaskFlow</h1>
+                <span class="badge" id="totalTasks">0</span>
+            </div>
+            <div class="header-controls">
+                <div class="theme-toggle" id="themeToggle">
+                    <i class="fas fa-moon"></i>
+                </div>
+                <button class="btn-primary" id="addTaskBtn">
+                    <i class="fas fa-plus"></i> New Task
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <div class="sidebar-menu">
+                    <div class="menu-item active" data-filter="all">
+                        <i class="fas fa-list"></i>
+                        <span>All Tasks</span>
+                        <span class="menu-count" id="allCount">0</span>
+                    </div>
+                    <div class="menu-item" data-filter="pending">
+                        <i class="fas fa-clock"></i>
+                        <span>Pending</span>
+                        <span class="menu-count" id="pendingCount">0</span>
+                    </div>
+                    <div class="menu-item" data-filter="completed">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Completed</span>
+                        <span class="menu-count" id="completedCount">0</span>
+                    </div>
+                    <div class="menu-item" data-filter="priority">
+                        <i class="fas fa-flag"></i>
+                        <span>Priority</span>
+                        <span class="menu-count" id="priorityCount">0</span>
+                    </div>
+                </div>
+
+                <div class="stats-card">
+                    <h3>Productivity Stats</h3>
+                    <div class="stat-item">
+                        <span>Completion Rate</span>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="completionRate"></div>
+                        </div>
+                        <span class="stat-value" id="completionText">0%</span>
+                    </div>
+                    <div class="stat-item">
+                        <span>Tasks Today</span>
+                        <span class="stat-value" id="todayTasks">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span>Overdue</span>
+                        <span class="stat-value" id="overdueTasks">0</span>
+                    </div>
+                </div>
+
+                <div class="quick-actions">
+                    <h3>Quick Actions</h3>
+                    <button class="btn-secondary" id="markAllComplete">
+                        <i class="fas fa-check-double"></i> Mark All Complete
+                    </button>
+                    <button class="btn-secondary" id="clearCompleted">
+                        <i class="fas fa-trash"></i> Clear Completed
+                    </button>
+                </div>
+            </aside>
+
+            <!-- Task Area -->
+            <main class="task-area">
+                <!-- Task Input -->
+                <div class="task-input-card" id="taskInputCard" style="display: none;">
+                    <div class="input-header">
+                        <h2>Add New Task</h2>
+                        <button class="btn-close" id="closeInput">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                    <div class="input-group">
+                        <input type="text" id="taskInput" placeholder="What needs to be done?" autocomplete="off">
+                        <textarea id="taskDescription" placeholder="Add description (optional)" rows="3"></textarea>
+                        <div class="input-options">
+                            <div class="priority-selector">
+                                <span>Priority:</span>
+                                <div class="priority-options">
+                                    <button class="priority-btn low" data-priority="low">Low</button>
+                                    <button class="priority-btn medium active" data-priority="medium">Medium</button>
+                                    <button class="priority-btn high" data-priority="high">High</button>
+                                </div>
+                            </div>
+                            <div class="date-selector">
+                                <label for="dueDate">Due Date:</label>
+                                <input type="date" id="dueDate">
+                            </div>
+                        </div>
+                        <div class="input-actions">
+                            <button class="btn-cancel" id="cancelTask">
+                                Cancel
+                            </button>
+                            <button class="btn-save" id="saveTask">
+                                <i class="fas fa-save"></i> Add Task
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Task Filters -->
+                <div class="task-filters">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="searchTask" placeholder="Search tasks..." autocomplete="off">
+                    </div>
+                    <div class="filter-actions">
+                        <div class="sort-options">
+                            <select id="sortTasks">
+                                <option value="newest">Newest First</option>
+                                <option value="oldest">Oldest First</option>
+                                <option value="priority">Priority</option>
+                                <option value="dueDate">Due Date</option>
+                                <option value="alphabetical">Alphabetical</option>
+                            </select>
+                        </div>
+                        <button class="btn-icon" id="clearSearch" title="Clear search">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Task List -->
+                <div class="task-list" id="taskList">
+                    <div class="empty-state" id="emptyState">
+                        <i class="fas fa-clipboard-list"></i>
+                        <h3>No tasks yet</h3>
+                        <p>Add your first task to get started!</p>
+                        <button class="btn-primary" id="addFirstTask">
+                            <i class="fas fa-plus"></i> Create Your First Task
+                        </button>
+                    </div>
+                </div>
+            </main>
+        </div>
+
+        <!-- Toast Notification -->
+        <div class="toast" id="toast">
+            <i class="toast-icon"></i>
+            <span class="toast-message"></span>
+        </div>
+
+        <!-- Edit Task Modal -->
+        <div class="modal" id="editModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Edit Task</h3>
+                    <button class="btn-close" id="closeEditModal">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <input type="text" id="editTaskTitle" placeholder="Task title">
+                    <textarea id="editTaskDescription" placeholder="Description" rows="3"></textarea>
+                    <div class="modal-options">
+                        <div class="priority-selector">
+                            <span>Priority:</span>
+                            <div class="priority-options">
+                                <button class="priority-btn low" data-priority="low">Low</button>
+                                <button class="priority-btn medium" data-priority="medium">Medium</button>
+                                <button class="priority-btn high" data-priority="high">High</button>
+                            </div>
+                        </div>
+                        <div class="date-selector">
+                            <label for="editDueDate">Due Date:</label>
+                            <input type="date" id="editDueDate">
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn-cancel" id="cancelEdit">Cancel</button>
+                    <button class="btn-save" id="saveEdit">Save Changes</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
